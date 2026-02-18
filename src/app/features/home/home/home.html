@@ -1,0 +1,57 @@
+<!-- HERO -->
+<section class="relative w-full h-[500px] overflow-hidden">
+
+  <img
+    src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+    class="w-full h-full object-cover"
+  />
+
+  <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40 flex items-center justify-center">
+
+  <div class="text-center text-white">
+      <h1 class="text-5xl font-bold mb-4">
+        Bienvenido a Mediatech
+      </h1>
+
+      <p class="text-xl mb-6">
+        Soluciones tecnológicas profesionales
+      </p>
+
+      <button
+        routerLink="/catalogo"
+        class="bg-red-600 hover:bg-red-700 px-8 py-3 rounded-md font-semibold transition">
+        Ver Catálogo
+      </button>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- CATEGORÍAS -->
+<section class="categories">
+
+  <h2>Categorías Destacadas</h2>
+
+  <div class="categories-grid">
+    <div class="category-card"
+         *ngFor="let categoria of categorias$ | async"
+         [routerLink]="['/catalogo']"
+         [queryParams]="{ categoria: categoria.id }">
+
+      <div class="icon">
+        <span [ngClass]="getIcon(categoria.nombre)"></span>
+      </div>
+
+      <h3>{{ categoria.nombre }}</h3>
+
+    </div>
+  </div>
+
+</section>
+
+
+
+
+
+

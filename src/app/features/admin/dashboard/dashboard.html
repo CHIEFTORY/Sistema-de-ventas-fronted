@@ -1,0 +1,79 @@
+<div class="dashboard">
+
+  <div class="dashboard-header">
+    <div>
+      <h1>Dashboard Administrativo</h1>
+      <p class="subtitle">
+        Resumen general del rendimiento del negocio, ventas y productos más vendidos.
+      </p>
+    </div>
+  </div>
+
+
+
+  <div class="cards" *ngIf="dashboardData">
+
+    <div class="card highlight">
+      <h3>Total Ventas</h3>
+      <p>S/. {{ dashboardData.totalVentas }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Total Pedidos</h3>
+      <p>{{ dashboardData.totalPedidos }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Pedidos Pagados</h3>
+      <p>{{ dashboardData.pedidosPagados }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Pedidos Enviados</h3>
+      <p>{{ dashboardData.pedidosEnviados }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Ventas Mes Actual</h3>
+      <p>S/. {{ dashboardData.ventasMesActual }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Crecimiento Mensual</h3>
+      <p
+        [class.positive]="dashboardData.crecimientoMensual > 0"
+        [class.negative]="dashboardData.crecimientoMensual < 0">
+        {{ dashboardData.crecimientoMensual }}%
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Ticket Promedio</h3>
+      <p>S/. {{ dashboardData.ticketPromedio }}</p>
+    </div>
+
+  </div>
+
+  <div class="top-productos">
+
+    <h2>Productos Más Vendidos</h2>
+    <p class="subtitle">
+      Ranking basado en la cantidad total de unidades vendidas.
+    </p>
+
+    <div *ngFor="let p of topProductos; let i = index" class="top-item">
+      <span class="rank">#{{ i + 1 }}</span>
+      <span class="product-name">{{ p.nombreProducto }}</span>
+      <span class="sales">{{ p.cantidadVendida }}</span>
+    </div>
+
+  </div>
+
+  <div class="chart-card">
+    <h2>📊 Ventas Mensuales</h2>
+    <canvas id="ventasChart"></canvas>
+  </div>
+
+
+
+</div>

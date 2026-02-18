@@ -1,0 +1,79 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <h2>Mediatech Admin</h2>
+
+    <!-- Dashboard -->
+    <a routerLink="/admin/dashboard" routerLinkActive="active">
+      Dashboard
+    </a>
+
+    <!-- Gestión Comercial -->
+    <div class="menu-section">
+      <span class="section-title">Gestión Comercial</span>
+
+      <a routerLink="/admin/products" routerLinkActive="active">
+        Productos
+      </a>
+
+      <a routerLink="/admin/categorias" routerLinkActive="active">
+        Categorías
+      </a>
+
+      <a routerLink="/admin/pedidos" routerLinkActive="active">
+        Pedidos
+      </a>
+    </div>
+
+    <!-- Logística -->
+    <div class="menu-section">
+      <span class="section-title">Logística</span>
+
+      <a routerLink="/admin/envios" routerLinkActive="active">
+        Envíos
+      </a>
+    </div>
+
+    <!-- Finanzas -->
+    <div class="menu-section">
+      <span class="section-title">Finanzas</span>
+
+      <a routerLink="/admin/pagos" routerLinkActive="active">
+        Pagos
+      </a>
+
+      <a routerLink="/admin/reportes" routerLinkActive="active">
+        Reportes
+      </a>
+    </div>
+
+    <!-- Usuarios -->
+    <div class="menu-section">
+      <span class="section-title">Usuarios</span>
+
+      <a routerLink="/admin/usuarios" routerLinkActive="active">
+        Usuarios
+      </a>
+
+      <a routerLink="/admin/roles" routerLinkActive="active">
+        Roles
+      </a>
+    </div>
+
+    <!-- Configuración -->
+    <div class="menu-section">
+      <span class="section-title">Configuración</span>
+
+      <a routerLink="/admin/configuracion" routerLinkActive="active">
+        General
+      </a>
+    </div>
+
+    <a routerLink="/home" routerLinkActive="active">
+      Salir del Panel
+    </a>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

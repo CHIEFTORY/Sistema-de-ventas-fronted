@@ -1,0 +1,172 @@
+.cart-container {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+.cart-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.cart-title-icon {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2;
+  color: #e30613;
+}
+
+
+.cart-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.cart-image {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.cart-info h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.quantity-controls button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+}
+
+.cart-price {
+  margin-left: auto;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.remove-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  color: #999;
+}
+
+.remove-btn:hover svg {
+  color: #e30613;
+}
+
+
+.remove-btn i {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  color: #999;   /* 👈 ahora sí visible */
+}
+
+.remove-btn:hover i {
+  color: #e30613;
+}
+
+
+.cart-summary {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  height: fit-content;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.total-price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e30613;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 14px;
+  background: #e30613;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-warning {
+  margin-top: 15px;
+  padding: 15px;
+  background: #fff3f3;
+  border: 1px solid #ffd1d1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.warning-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.warning-actions button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.warning-actions button:first-child {
+  background: #e30613;
+  color: white;
+}
+
+.warning-actions button:last-child {
+  background: #eee;
+}
+

@@ -1,0 +1,112 @@
+<div class="catalog-wrapper">
+
+  <!-- HEADER -->
+  <section class="catalog-header">
+    <div class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span *ngIf="nombreCategoria"> / {{ nombreCategoria }}</span>
+    </div>
+
+    <h1>
+      {{ nombreCategoria ? nombreCategoria : 'Todos los Productos' }}
+    </h1>
+
+    <p class="results-count">
+      Mostrando {{ products.length }} productos
+    </p>
+  </section>
+
+
+  <!-- FILTROS -->
+  <div class="catalog-filters">
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Buscar productos..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange($event)">
+    </div>
+
+    <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+      <option value="">Todas las categorías</option>
+      <option *ngFor="let cat of categorias" [value]="cat.id">
+        {{ cat.nombre }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="sortOption" (change)="applyFilters()">
+      <option value="">Ordenar por</option>
+      <option value="precio,asc">Precio: menor a mayor</option>
+      <option value="precio,desc">Precio: mayor a menor</option>
+      <option value="nombre,asc">Nombre A-Z</option>
+      <option value="nombre,desc">Nombre Z-A</option>
+    </select>
+
+  </div>
+
+
+  <!-- GRID -->
+  <div class="products-grid">
+
+    <div class="product-card" *ngFor="let product of products">
+
+      <div class="image-container">
+
+        <span class="badge-hot" *ngIf="product.stock < 5">
+          HOT
+        </span>
+
+        <img
+          [src]="getImageForCard(product)"
+          (mouseenter)="onMouseEnter(product)"
+          (mouseleave)="onMouseLeave(product)"
+          alt="{{ product.nombre }}">
+      </div>
+
+      <div class="product-info">
+
+        <p class="sku">SKU: {{ product.sku }}</p>
+
+        <h3 class="product-name">
+          {{ product.nombre }}
+        </h3>
+
+        <div class="price">
+          S/{{ product.precio }}
+          <span class="igv">Inc. IGV</span>
+        </div>
+
+        <button class="btn-cart" (click)="addToCart(product)">
+          Agregar al carrito
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- PAGINACIÓN -->
+  <div class="pagination">
+
+    <button
+      (click)="previousPage()"
+      [disabled]="currentPage === 0">
+      Anterior
+    </button>
+
+    <span>
+      Página {{ currentPage + 1 }} de {{ totalPages }}
+    </span>
+
+    <button
+      (click)="nextPage()"
+      [disabled]="currentPage >= totalPages - 1">
+      Siguiente
+    </button>
+
+  </div>
+
+</div>

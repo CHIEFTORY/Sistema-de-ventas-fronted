@@ -1,0 +1,138 @@
+<div class="checkout-page">
+
+  <!-- Topbar -->
+  <div class="checkout-topbar">
+    <button class="back-button" (click)="volverAlCarrito()">
+      ← Volver al carrito
+    </button>
+  </div>
+
+  <div class="checkout-container">
+
+    <!-- IZQUIERDA -->
+    <div class="checkout-main">
+
+      <h2 class="section-title">Resumen de tu pedido</h2>
+
+      <div class="checkout-item" *ngFor="let item of items">
+
+        <img
+          [src]="getCheckoutImage(item.product)"
+          class="checkout-image"
+          alt="Producto"
+        />
+
+        <div class="checkout-info">
+          <h3>{{ item.product.nombre }}</h3>
+          <p>Cantidad: {{ item.quantity }}</p>
+          <p>Precio unitario: S/ {{ item.product.precio }}</p>
+        </div>
+
+        <div class="checkout-subtotal">
+          S/ {{ item.product.precio * item.quantity }}
+        </div>
+
+      </div>
+
+      <!-- DIRECCIÓN -->
+      <h2 class="section-title direccion-title">Dirección de envío</h2>
+
+      <form [formGroup]="direccionForm" class="direccion-form">
+
+        <div class="form-group">
+          <label>País</label>
+          <input formControlName="pais" />
+        </div>
+
+        <div class="form-group">
+          <label>Departamento</label>
+          <select formControlName="departamento">
+            <option value="">Selecciona Departamento</option>
+            <option *ngFor="let d of departamentos" [value]="d">
+              {{ d }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Provincia</label>
+          <select formControlName="provincia">
+            <option value="">Selecciona Provincia</option>
+            <option *ngFor="let p of provincias" [value]="p">
+              {{ p }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Distrito</label>
+          <select formControlName="distrito">
+            <option value="">Selecciona Distrito</option>
+            <option *ngFor="let d of distritos" [value]="d">
+              {{ d }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Dirección exacta</label>
+          <input formControlName="direccionLinea1" placeholder="Av. Ejemplo 123" />
+        </div>
+
+        <div class="form-group">
+          <label>Referencia (opcional)</label>
+          <input formControlName="direccionLinea2" />
+        </div>
+
+        <div class="form-group">
+          <label>Código Postal</label>
+          <input formControlName="codigoPostal" />
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input formControlName="telefonoContacto" />
+        </div>
+
+      </form>
+
+    </div>
+
+    <!-- DERECHA -->
+    <div class="checkout-summary">
+
+      <h3 class="summary-title">Resumen</h3>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>S/ {{ subtotal }}</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Envío</span>
+        <span>S/ {{ envio }}</span>
+      </div>
+
+      <div class="summary-total">
+        <span>Total</span>
+        <span>S/ {{ total }}</span>
+      </div>
+
+      <p class="form-error" *ngIf="formError">
+        {{ formError }}
+      </p>
+      <button
+        class="pay-button"
+        (click)="confirmarPedido()"
+        [disabled]="loading || direccionForm.invalid || items.length === 0">
+
+        {{ loading ? 'Procesando...' : 'Pagar ahora' }}
+
+      </button>
+
+
+    </div>
+
+  </div>
+
+</div>

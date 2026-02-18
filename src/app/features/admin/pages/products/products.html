@@ -1,0 +1,263 @@
+<div class="results-info">
+  Mostrando {{ products.length }} productos
+
+</div>
+
+<div class="products-container">
+
+  <!-- HEADER -->
+  <div class="products-header">
+    <h1>Gestión de Productos</h1>
+
+    <button
+      class="btn btn-primary"
+      (click)="handleHeaderClick()">
+      {{ showModal ? 'Cerrar' : '+ Nuevo Producto' }}
+    </button>
+  </div>
+
+
+  <!-- FORMULARIO EXPANDIBLE -->
+  <div *ngIf="showModal" class="inline-form"#formSection>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+
+      <div class="form-row">
+        <input formControlName="nombre" placeholder="Nombre">
+        <input formControlName="sku" placeholder="SKU">
+      </div>
+
+      <div class="form-row">
+        <input formControlName="descripcion" placeholder="Descripción">
+        <input type="number" formControlName="precio" placeholder="Precio">
+      </div>
+
+      <div class="form-row">
+        <input type="number" formControlName="stock" placeholder="Stock">
+
+        <select formControlName="categoriaId">
+          <option *ngFor="let c of categorias"
+                  [value]="c.id">
+            {{ c.nombre }}
+          </option>
+        </select>
+      </div>
+
+      <!-- IMÁGENES -->
+      <div class="image-upload">
+
+        <label class="upload-box">
+          + Agregar Imágenes
+          <input type="file"
+                 multiple
+                 (change)="onFilesSelected($event)"
+                 hidden>
+        </label>
+
+        <div class="preview-container">
+
+          <div class="preview-item"
+               *ngFor="let img of imagePreviews; let i = index">
+
+            <img [src]="img">
+
+            <button type="button"
+                    class="remove-img"
+                    (click)="removeImage(i)">
+              ✕
+            </button>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- FOOTER FORM -->
+      <div class="form-footer">
+
+        <label>
+          <input type="checkbox" formControlName="activo">
+          Activo
+        </label>
+
+        <div class="form-actions">
+          <button type="button"
+                  class="btn btn-secondary"
+                  (click)="resetForm()">
+            Limpiar
+          </button>
+
+          <button type="submit"
+                  class="btn btn-primary">
+            Guardar
+          </button>
+        </div>
+
+      </div>
+
+    </form>
+
+  </div>
+
+
+  <!-- FILTROS -->
+  <div class="filters">
+
+    <input
+      type="text"
+      placeholder="Buscar producto..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange($event)"
+    />
+
+
+
+    <select [(ngModel)]="categoriaFiltro"
+            (ngModelChange)="onFilterChange()">
+
+
+    <option value="TODAS">Todas las categorías</option>
+
+      <option *ngFor="let c of categorias"
+              [ngValue]="c.id">
+        {{ c.nombre }}
+      </option>
+
+    </select>
+
+    <select [(ngModel)]="estadoFiltro"
+            (ngModelChange)="onFilterChange()">
+
+    <option value="TODOS">Todos</option>
+      <option value="ACTIVOS">Activos</option>
+      <option value="INACTIVOS">Inactivos</option>
+    </select>
+
+    <label class="stock-toggle">
+      <input type="checkbox"
+             [(ngModel)]="soloStockBajo"
+             (ngModelChange)="onFilterChange()" />
+
+      Solo stock bajo
+    </label>
+
+  </div>
+
+
+  <!-- TABLA -->
+  <div class="table-card">
+    <table class="products-table">
+
+      <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Stock</th>
+        <th>SKU</th>
+        <th>Estado</th>
+        <th>Categoría</th>
+        <th class="text-right">Acciones</th>
+      </tr>
+      </thead>
+
+      <tbody>
+
+      <tr *ngFor="let product of products">
+
+        <td>
+          <div class="product-info">
+            <span class="product-name">{{ product.nombre }}</span>
+            <span class="product-id">ID: {{ product.id }}</span>
+          </div>
+        </td>
+
+        <td class="price">
+          S/. {{ product.precio }}
+        </td>
+
+        <td>
+          <span class="stock-badge"
+                [class.low-stock]="product.stock < 10">
+            {{ product.stock }}
+          </span>
+        </td>
+
+        <td>{{ product.sku }}</td>
+
+        <td>
+          <span class="status"
+                [class.inactive]="!product.activo">
+            {{ product.activo ? 'Activo' : 'Inactivo' }}
+          </span>
+        </td>
+
+        <td>
+          {{ categoriaMap[product.categoriaId] || 'Sin categoría' }}
+        </td>
+
+        <td class="text-right actions">
+
+          <button class="btn btn-edit"
+                  (click)="editProduct(product)">
+            Editar
+          </button>
+
+          <button class="btn btn-toggle"
+                  (click)="toggleActivo(product)">
+            {{ product.activo ? 'Desactivar' : 'Activar' }}
+          </button>
+
+          <button class="btn btn-danger"
+                  (click)="requestDelete(product.id)">
+            Eliminar
+          </button>
+
+        </td>
+
+
+      </tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="pagination">
+
+    <button (click)="prevPage()" [disabled]="page === 0">
+      ← Anterior
+    </button>
+
+    <span>
+    Página {{ page + 1 }} de {{ totalPages }}
+  </span>
+
+    <button (click)="nextPage()"
+            [disabled]="page >= totalPages - 1">
+      Siguiente →
+    </button>
+
+  </div>
+
+
+</div>
+
+
+<!-- MODAL DELETE (FUERA DEL NGFOR) -->
+<div class="delete-modal" *ngIf="productToDelete">
+
+  <div class="delete-box">
+    <h3>¿Eliminar producto?</h3>
+    <p>Esta acción no se puede deshacer.</p>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" (click)="cancelDelete()">
+        Cancelar
+      </button>
+
+      <button class="btn btn-danger" (click)="confirmDelete()">
+        Confirmar
+      </button>
+    </div>
+
+  </div>
+
+</div>

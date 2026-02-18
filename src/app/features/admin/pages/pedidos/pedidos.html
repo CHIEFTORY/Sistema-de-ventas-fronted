@@ -1,0 +1,75 @@
+<div class="card-container">
+
+  <h2 class="titulo">Gestión de Pedidos</h2>
+
+  <!-- 🔎 Filtros -->
+  <div class="filtros">
+    <input
+      type="text"
+      placeholder="Buscar por usuario..."
+      [(ngModel)]="searchFiltro"
+      class="input"
+    />
+
+    <select [(ngModel)]="estadoFiltro" class="select">
+      <option value="">Todos</option>
+      <option value="PENDIENTE">Pendiente</option>
+      <option value="PAGADO">Pagado</option>
+      <option value="ENVIADO">Enviado</option>
+      <option value="ENTREGADO">Enviado</option>
+      <option value="CANCELADO">Cancelado</option>
+    </select>
+
+    <button class="btn-primary" (click)="filtrar()">
+      Filtrar
+    </button>
+  </div>
+
+  <!-- 📋 Tabla -->
+  <table class="tabla">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Usuario</th>
+      <th>Email</th>
+      <th>Fecha</th>
+      <th>Total</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let pedido of pedidos">
+      <td>{{ pedido.id }}</td>
+      <td>{{ pedido.nombreUsuario }}</td>
+      <td>{{ pedido.email }}</td>
+      <td>{{ pedido.fecha | date:'short' }}</td>
+      <td>S/ {{ pedido.total }}</td>
+      <td>
+          <span
+            class="badge"
+            [ngClass]="{
+              'pendiente': pedido.estado === 'PENDIENTE',
+              'pagado': pedido.estado === 'PAGADO',
+              'enviado': pedido.estado === 'ENVIADO',
+              'entregado': pedido.estado === 'ENTREGADO',
+              'cancelado': pedido.estado === 'CANCELADO'
+            }"
+          >
+            {{ pedido.estado }}
+          </span>
+      </td>
+      <td>
+        <button
+          class="btn-ver"
+          [routerLink]="['/admin/pedidos', pedido.id]">
+          Ver
+        </button>
+      </td>
+
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+

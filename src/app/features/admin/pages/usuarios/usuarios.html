@@ -1,0 +1,187 @@
+<div class="card-container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2 class="titulo">Gestión de Usuarios</h2>
+
+    <button class="btn-primary" (click)="abrirModalCrear()">
+      Crear Usuario
+    </button>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filtros">
+    <input
+      class="input"
+      type="text"
+      placeholder="Buscar por nombre o email..."
+      [(ngModel)]="search"
+      (keyup.enter)="cargarUsuarios()" />
+
+    <select
+      class="select"
+      [(ngModel)]="activo"
+      (change)="cargarUsuarios()">
+      <option [ngValue]="null">Todos</option>
+      <option [ngValue]="true">Activos</option>
+      <option [ngValue]="false">Inactivos</option>
+    </select>
+
+    <button class="btn-primary" (click)="cargarUsuarios()">
+      Buscar
+    </button>
+  </div>
+
+  <!-- LOADER -->
+  <div *ngIf="loading" class="loader">
+    Cargando usuarios...
+  </div>
+
+  <!-- TABLA -->
+  <table class="admin-table" *ngIf="usuarios && !loading">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Teléfono</th>
+      <th>Rol</th>
+      <th>Estado</th>
+      <th>Fecha Creación</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let u of usuarios.content">
+
+      <td>{{ u.id }}</td>
+      <td>{{ u.nombre }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.telefono }}</td>
+
+      <td>
+        <span
+          class="badge"
+          [ngClass]="u.roles.includes('ADMIN') ? 'admin' : 'user'">
+          {{ u.roles[0] }}
+        </span>
+      </td>
+
+      <td>
+        <span
+          class="badge"
+          [ngClass]="u.activo ? 'activo' : 'inactivo'">
+          {{ u.activo ? 'ACTIVO' : 'INACTIVO' }}
+        </span>
+      </td>
+
+      <td>{{ u.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}</td>
+
+      <td class="acciones">
+        <button
+          [ngClass]="u.activo ? 'btn-danger' : 'btn-primary'"
+          (click)="toggleEstado(u)">
+          {{ u.activo ? 'Desactivar' : 'Activar' }}
+        </button>
+
+        <button
+          class="btn-primary"
+          (click)="abrirModalRol(u)">
+          Cambiar Rol
+        </button>
+      </td>
+
+    </tr>
+
+    <tr *ngIf="usuarios.content.length === 0">
+      <td colspan="8" class="empty">
+        No se encontraron usuarios
+      </td>
+    </tr>
+
+    </tbody>
+  </table>
+
+  <!-- PAGINACIÓN -->
+  <div class="pagination" *ngIf="usuarios && !loading">
+    <button
+      class="btn-secondary"
+      (click)="paginaAnterior()"
+      [disabled]="usuarios.first">
+      Anterior
+    </button>
+
+    <span>
+      Página {{ usuarios.number + 1 }} de {{ usuarios.totalPages }}
+    </span>
+
+    <button
+      class="btn-secondary"
+      (click)="siguientePagina()"
+      [disabled]="usuarios.last">
+      Siguiente
+    </button>
+  </div>
+
+</div>
+
+<!-- MODAL CAMBIAR ROL -->
+<div *ngIf="mostrarModalRol" class="modal">
+  <div class="modal-content">
+
+    <h3>Cambiar Rol</h3>
+
+    <select [(ngModel)]="rolSeleccionado">
+      <option *ngFor="let rol of rolesDisponibles"
+              [value]="rol">
+        {{ rol }}
+      </option>
+    </select>
+
+    <div class="acciones-modal">
+      <button class="btn-primary" (click)="guardarRol()">
+        Guardar
+      </button>
+
+      <button class="btn-secondary"
+              (click)="mostrarModalRol = false">
+        Cancelar
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL CREAR USUARIO -->
+<div *ngIf="mostrarModalCrear" class="modal">
+  <div class="modal-content">
+
+    <h3>Crear Usuario</h3>
+
+    <input [(ngModel)]="nuevoUsuario.nombre" placeholder="Nombre">
+    <input [(ngModel)]="nuevoUsuario.email" placeholder="Email">
+    <input [(ngModel)]="nuevoUsuario.password" type="password" placeholder="Password">
+    <input [(ngModel)]="nuevoUsuario.telefono" placeholder="Teléfono">
+
+    <select [(ngModel)]="nuevoUsuario.rol">
+      <option value="">Seleccione rol</option>
+      <option *ngFor="let rol of rolesDisponibles"
+              [value]="rol">
+        {{ rol }}
+      </option>
+    </select>
+
+    <div class="acciones-modal">
+      <button class="btn-primary" (click)="crearUsuario()">
+        Guardar
+      </button>
+
+      <button class="btn-secondary"
+              (click)="mostrarModalCrear = false">
+        Cancelar
+      </button>
+    </div>
+
+  </div>
+</div>

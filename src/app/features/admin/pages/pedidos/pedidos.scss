@@ -1,0 +1,99 @@
+.card-container {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.titulo {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.filtros {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.input, .select {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  flex: 1;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #1e4ed8;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabla td:last-child {
+  text-align: left;
+}
+.tabla th {
+  text-align: left;
+  padding: 0.75rem;
+  background: #f3f4f6;
+}
+
+.tabla td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: white;
+}
+
+.pendiente {
+  background: #f59e0b;
+}
+
+.pagado {
+  background: #3b82f6;
+}
+
+.enviado {
+  background: #10b981;
+}
+.entregado {
+  background: #10b981;
+}
+
+.cancelado {
+  background: #ef4444;
+}
+
+.btn-ver {
+  padding: 6px 14px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.btn-ver:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}

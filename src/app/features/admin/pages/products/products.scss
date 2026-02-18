@@ -1,0 +1,425 @@
+.results-info {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #666;
+}
+
+.products-container {
+  padding: 30px;
+}
+
+/* ================= HEADER ================= */
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.products-header h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ================= TABLE ================= */
+
+
+
+.table-card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.products-table thead {
+  background: #f7f7f9;
+}
+
+.products-table th,
+.products-table td {
+  padding: 16px;
+  vertical-align: middle;
+
+}
+
+.products-table th {
+  text-align: left;
+  padding: 0.75rem;
+  background: #f3f4f6;
+  font-weight: bold;  /* fuerza total */
+}
+
+.products-table th:nth-child(2),
+.products-table td:nth-child(2) {
+  text-align: right; /* Precio */
+}
+
+.products-table th:nth-child(3),
+.products-table td:nth-child(3) {
+  text-align: center; /* Stock */
+}
+
+.products-table th:last-child,
+.products-table td:last-child {
+  text-align: right;
+  width: 200px; /* Espacio para acciones */
+}
+
+.products-table tbody tr {
+  border-top: 1px solid #eee;
+  transition: background 0.2s ease;
+}
+
+.products-table tbody tr:hover {
+  background: #fafafa;
+}
+
+/* ================= PRODUCT INFO ================= */
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-name {
+  font-weight: 400;
+}
+
+.product-id {
+  font-size: 12px;
+  color: #999;
+}
+
+.price {
+  font-weight: 600;
+}
+
+/* ================= BADGES ================= */
+
+.stock-badge {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.low-stock {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.status.inactive {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* ================= FILTERS ================= */
+
+.filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  background: #fafafa;
+  font-size: 14px;
+}
+
+.stock-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ================= BUTTONS ================= */
+/* ===============================
+   BOTONES BASE ADMIN
+================================= */
+
+/* ===========================
+   BOTÓN BASE
+=========================== */
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===========================
+   PRINCIPAL (Nuevo / Guardar)
+=========================== */
+
+.btn-primary {
+  background: #111;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+/* ===========================
+   SECUNDARIO (Limpiar / Cancelar)
+=========================== */
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+}
+
+/* ===========================
+   EDITAR
+=========================== */
+
+.btn-edit {
+  background: #f3f4f6;
+  color: #333;
+}
+
+.btn-edit:hover {
+  background: #e5e7eb;
+}
+
+/* ===========================
+   ACTIVAR / DESACTIVAR
+=========================== */
+
+.btn-toggle {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.btn-toggle:hover {
+  background: #bae6fd;
+}
+
+/* ===========================
+   ELIMINAR
+=========================== */
+
+.btn-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-danger:hover {
+  background: #fecaca;
+}
+
+/* ===========================
+   CONTENEDOR ACCIONES
+=========================== */
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  align-items: center;
+}
+
+
+
+/* ================= FORM INLINE ================= */
+
+.inline-form {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  margin-bottom: 35px;
+  animation: expandDown 0.25s ease;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.form-row input,
+.form-row select {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* ================= IMAGE UPLOAD ================= */
+
+.image-upload {
+  margin-top: 20px;
+}
+
+.upload-box {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.upload-box:hover {
+  background: #eaeaea;
+}
+
+.preview-container {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.preview-item {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #eee;
+}
+
+.preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-img {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* ================= DELETE MODAL ================= */
+
+.delete-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.delete-box {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes expandDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.pagination button:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.pagination span {
+  font-weight: 500;
+  color: #374151;
+}

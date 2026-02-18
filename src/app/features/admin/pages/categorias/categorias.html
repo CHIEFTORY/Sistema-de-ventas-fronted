@@ -1,0 +1,79 @@
+
+
+<div class="card">
+  <h1 class="page-title">Gestión de Categorías</h1>
+
+  <!-- Formulario -->
+  <div class="form-row">
+    <input
+      type="text"
+      placeholder="Nombre de categoría"
+      [(ngModel)]="categoriaForm.nombre"
+    />
+
+    <input
+      type="text"
+      placeholder="Descripción"
+      [(ngModel)]="categoriaForm.descripcion"
+    />
+
+    <button class="btn-primary" (click)="guardar()">
+      {{ modoEdicion ? 'Actualizar' : 'Crear' }}
+    </button>
+
+    <button
+      *ngIf="modoEdicion"
+      class="btn-secondary"
+      (click)="resetForm()">
+      Cancelar
+    </button>
+  </div>
+
+  <!-- Tabla -->
+  <table class="admin-table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Estado</th>
+      <th class="actions-header">Acciones</th>
+
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let cat of categorias">
+      <td>{{ cat.id }}</td>
+      <td>{{ cat.nombre }}</td>
+      <td>{{ cat.descripcion }}</td>
+
+      <td>
+          <span
+            class="badge"
+            [ngClass]="cat.activa ? 'badge-success' : 'badge-danger'">
+            {{ cat.activa ? 'Activa' : 'Inactiva' }}
+          </span>
+      </td>
+
+      <td class="actions">
+        <button class="btn-action" (click)="editar(cat)">
+          Editar
+        </button>
+
+        <button class="btn-action" (click)="toggleEstado(cat)">
+          {{ cat.activa ? 'Desactivar' : 'Activar' }}
+        </button>
+
+        <button
+          class="btn-action"
+          (click)="eliminarCategoria(cat.id)">
+          Eliminar
+        </button>
+
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>

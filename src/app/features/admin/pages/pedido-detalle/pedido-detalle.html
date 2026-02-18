@@ -1,0 +1,89 @@
+<div class="detalle-container">
+  <div class="acciones">
+
+    <button class="btn-back" (click)="volver()">
+      ← Volver
+    </button>
+
+    <button
+      *ngIf="pedido?.estado === 'PAGADO'"
+      class="btn-enviar"
+      (click)="marcarComoEnviado()"
+    >
+      Despachar pedido
+    </button>
+    <button
+      *ngIf="pedido?.estado === 'ENVIADO'"
+      class="btn-enviar"
+      (click)="marcarComoEntregado()"
+    >
+      Confirmar entrega
+    </button>
+
+  </div>
+  <div class="card">
+    <h2>Pedido #{{ pedido?.id }}</h2>
+
+    <div class="info-grid">
+      <div><strong>Email:</strong> {{ pedido?.usuarioEmail }}</div>
+      <div><strong>Fecha:</strong> {{ pedido?.fecha | date:'medium' }}</div>
+      <div class="total">
+        <strong>Total:</strong> S/ {{ pedido?.total }}
+      </div>
+      <div>
+        <strong>Estado:</strong>
+        <span
+          class="badge"
+          [ngClass]="{
+            'pendiente': pedido?.estado === 'PENDIENTE',
+            'pagado': pedido?.estado === 'PAGADO',
+            'enviado': pedido?.estado === 'ENVIADO',
+            'entregado': pedido?.estado === 'ENTREGADO',
+            'cancelado': pedido?.estado === 'CANCELADO'
+          }"
+        >
+          {{ pedido?.estado }}
+        </span>
+      </div>
+      <div *ngIf="pedido?.estadoEnvio">
+        <strong>Estado Envío:</strong>
+        <span
+          class="badge"
+          [ngClass]="{
+          'preparacion': pedido?.estadoEnvio === 'EN_PREPARACION',
+          'despachado': pedido?.estadoEnvio === 'DESPACHADO',
+          'entregado': pedido?.estadoEnvio === 'ENTREGADO'
+        }"
+        >
+        {{ pedido?.estadoEnvio }}
+      </span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Productos</h3>
+
+    <table class="tabla">
+      <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Subtotal</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let item of pedido?.detalles">
+        <td>{{ item.nombreProducto }}</td>
+        <td>{{ item.cantidad }}</td>
+        <td>S/ {{ item.precioUnitario }}</td>
+        <td>S/ {{ item.subtotal }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

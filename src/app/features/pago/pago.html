@@ -1,0 +1,52 @@
+<div class="pago-wrapper" *ngIf="pedido">
+  <div class="back-container">
+    <button
+      class="back-button"
+      (click)="volverAlCheckout()"
+      *ngIf="pedido?.estado === 'PENDIENTE'">
+
+      ← Volver al checkout
+    </button>
+  </div>
+
+  <div class="pago-card">
+
+    <div class="pago-header">
+      <h2>Confirmar pago</h2>
+      <p>Pedido #{{ pedido.id }}</p>
+    </div>
+
+    <div class="pago-resumen">
+
+      <div class="resumen-row">
+        <span>Subtotal</span>
+        <span>S/ {{ pedido.subtotal }}</span>
+      </div>
+
+      <div class="resumen-row">
+        <span>Envío</span>
+        <span>S/ {{ pedido.costoEnvio }}</span>
+      </div>
+
+      <div class="resumen-total">
+        <span>Total</span>
+        <span>S/ {{ pedido.total }}</span>
+      </div>
+
+    </div>
+
+    <button
+      class="pay-button"
+      (click)="pagar()"
+      [disabled]="loading || pedido?.estado !== 'PENDIENTE'">
+
+      {{ loading ? 'Procesando...' : 'Pagar con tarjeta' }}
+
+    </button>
+    <div *ngIf="loading" class="processing-box">
+      {{ estadoMensaje }}
+    </div>
+
+  </div>
+
+</div>

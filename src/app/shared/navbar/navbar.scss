@@ -1,0 +1,140 @@
+/* NAVBAR */
+.navbar {
+  background: #e30613; /* 🔴 ROJO como querías */
+  color: white;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: relative;
+  z-index: 1000; /* 🔥 CLAVE */
+}
+
+/* LOGO */
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* RIGHT SIDE */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+}
+
+/* CART */
+.cart-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cart-link svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: white;
+  color: #e30613;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* PERFIL */
+
+
+.profile-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.profile-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+  color: white;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 200px;
+
+  background: white;
+  color: #111;
+
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+
+  z-index: 3000;
+}
+
+.profile-menu a,
+.profile-menu button {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.profile-menu a:hover,
+.profile-menu button:hover {
+  background: #f3f4f6;
+}
+
+.profile-menu button {
+  border-top: 1px solid #eee;
+}
+.pedidos-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge-pendientes {
+  background: #ef4444;
+  color: white;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-left: 8px;
+  font-weight: 600;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+

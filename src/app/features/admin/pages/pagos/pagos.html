@@ -1,0 +1,141 @@
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>Gestión de Pagos</h1>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="form-row">
+
+    <select [(ngModel)]="estadoFiltro">
+      <option value="">Todos los estados</option>
+      <option value="COMPLETADO">Completado</option>
+      <option value="PENDIENTE">Pendiente</option>
+      <option value="FALLIDO">Fallido</option>
+      <option value="REEMBOLSADO">Reembolsado</option>
+      <option value="EXPIRADO">Expirado</option>
+    </select>
+
+    <input type="datetime-local" [(ngModel)]="inicio">
+    <input type="datetime-local" [(ngModel)]="fin">
+
+    <button class="btn-primary" (click)="filtrar()">
+      Filtrar
+    </button>
+
+  </div>
+
+  <!-- TABLA -->
+  <table class="admin-table">
+
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Pedido</th>
+      <th>Monto</th>
+      <th>Método</th>
+      <th>Estado</th>
+      <th>Fecha</th>
+      <th class="actions-header">Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr *ngFor="let pago of pagos">
+
+      <td>{{ pago.id }}</td>
+      <td>#{{ pago.pedidoId }}</td>
+      <td class="bold">S/ {{ pago.monto }}</td>
+      <td>{{ pago.metodoPago }}</td>
+
+      <td>
+          <span class="badge"
+                [ngClass]="{
+                  'badge-success': pago.estado === 'COMPLETADO',
+                  'badge-danger': pago.estado === 'REEMBOLSADO' || pago.estado === 'FALLIDO',
+                  'badge-warning': pago.estado === 'PENDIENTE',
+                  'badge-gray': pago.estado === 'EXPIRADO'
+                }">
+            {{ pago.estado }}
+          </span>
+      </td>
+
+      <td>{{ pago.fechaConfirmacion | date:'short' }}</td>
+
+      <td class="actions">
+        <button
+          *ngIf="pago.estado === 'COMPLETADO'"
+          class="btn-action"
+          (click)="reembolsar(pago)">
+          Reembolsar
+        </button>
+        <button
+          class="btn-action"
+          (click)="verDetalle(pago)">
+          Ver
+        </button>
+
+      </td>
+
+    </tr>
+    </tbody>
+
+  </table>
+
+  <!-- PAGINACIÓN -->
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="page === 0">
+      Anterior
+    </button>
+
+    <span>Página {{ page + 1 }}</span>
+
+    <button (click)="nextPage()" [disabled]="page === totalPages - 1">
+      Siguiente
+    </button>
+  </div>
+
+</div>
+
+<div class="modal-overlay" *ngIf="mostrarModal">
+  <div class="modal">
+
+    <div class="modal-header">
+      <h2>Detalle del Pago</h2>
+      <button class="btn-close" (click)="cerrarModal()">✕</button>
+    </div>
+
+    <div class="modal-body" *ngIf="detalleSeleccionado">
+
+      <div class="detalle-grid">
+        <div><span>ID</span><strong>{{detalleSeleccionado.id}}</strong></div>
+        <div><span>Pedido</span><strong>#{{detalleSeleccionado.pedidoId}}</strong></div>
+        <div><span>Usuario</span><strong>{{detalleSeleccionado.usuarioEmail}}</strong></div>
+        <div><span>Monto</span><strong>S/ {{detalleSeleccionado.monto}}</strong></div>
+        <div><span>Método</span><strong>{{detalleSeleccionado.metodoPago}}</strong></div>
+        <div><span>Estado</span>
+          <strong class="badge" [ngClass]="detalleSeleccionado.estado.toLowerCase()">
+            {{detalleSeleccionado.estado}}
+          </strong>
+        </div>
+        <div><span>Fecha Creación</span><strong>{{detalleSeleccionado.fechaCreacion | date:'short'}}</strong></div>
+        <div><span>Fecha Confirmación</span><strong>{{detalleSeleccionado.fechaConfirmacion | date:'short'}}</strong></div>
+      </div>
+
+      <div class="response-box">
+        <h4>Respuesta Culqi</h4>
+        <p><strong>Código:</strong> {{detalleSeleccionado.codigoRespuesta}}</p>
+        <p><strong>Mensaje:</strong> {{detalleSeleccionado.mensajeRespuesta}}</p>
+        <p><strong>Charge ID:</strong> {{detalleSeleccionado.culqiChargeId}}</p>
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="cerrarModal()">Cerrar</button>
+    </div>
+
+  </div>
+</div>
+

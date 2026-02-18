@@ -1,0 +1,41 @@
+<div style="background:red; color:white;">
+  DEBUG FUNCIONANDO
+</div>
+
+
+<div class="resultado-container">
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="estado pendiente">
+    <div class="icono">⏳</div>
+    <h2>Estamos confirmando tu pago</h2>
+    <p>Esto puede tardar unos segundos...</p>
+  </div>
+  <!-- PENDIENTE -->
+  <div *ngIf="!loading && estadoVisual === 'PENDIENTE'" class="estado pendiente">
+    <div class="icono">⏳</div>
+    <h2>Pago en proceso</h2>
+    <p>Estamos esperando confirmación del pago...</p>
+  </div>
+
+  <!-- COMPLETADO -->
+  <div *ngIf="!loading && estadoVisual === 'COMPLETADO'" class="estado exito">
+    <div class="icono">✅</div>
+    <h2>¡Pago confirmado!</h2>
+    <p>Tu pedido fue procesado correctamente.</p>
+
+    <button (click)="verPedidos()">Ver mis pedidos</button>
+    <button class="secundario" (click)="volverHome()">Ir al inicio</button>
+  </div>
+
+  <!-- FALLIDO -->
+  <div *ngIf="!loading && estadoVisual === 'FALLIDO'" class="estado fallido">
+    <div class="icono">❌</div>
+    <h2>El pago no se pudo procesar</h2>
+    <p>Intenta nuevamente o usa otro método de pago.</p>
+
+    <button (click)="verPedidos()">Ver mis pedidos</button>
+    <button class="secundario" (click)="volverHome()">Ir al inicio</button>
+  </div>
+
+</div>

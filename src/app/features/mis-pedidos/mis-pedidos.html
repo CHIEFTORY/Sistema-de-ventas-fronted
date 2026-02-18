@@ -1,0 +1,72 @@
+<div class="mis-pedidos-container">
+
+  <!-- 🔙 Volver -->
+  <button class="volver-home-btn" (click)="volverHome()">
+    ← Volver al inicio
+  </button>
+
+  <h2>Mis Pedidos</h2>
+
+  <!-- 🔄 Loading -->
+  <div *ngIf="loading" class="estado-loading">
+    Cargando pedidos...
+  </div>
+
+  <!-- 📭 Sin pedidos -->
+  <div *ngIf="!loading && pedidos.length === 0" class="estado-vacio">
+    No tienes pedidos todavía.
+  </div>
+
+  <!-- 📦 Lista -->
+  <div class="pedido-card"
+       *ngFor="let pedido of pedidos">
+
+    <div class="pedido-info">
+
+      <div class="pedido-id">
+        Pedido #{{ pedido.id }}
+      </div>
+
+      <div class="pedido-fecha">
+        {{ pedido.fecha | date:'short' }}
+      </div>
+
+      <div class="pedido-total">
+        Total: S/ {{ pedido.total }}
+      </div>
+
+
+    </div>
+
+    <div style="display:flex; align-items:center; gap:15px;">
+
+      <span
+        class="estado-badge"
+        [ngClass]="{
+          'estado-pendiente': pedido.estado === 'PENDIENTE',
+          'estado-pagado': pedido.estado === 'PAGADO',
+          'estado-cancelado': pedido.estado === 'CANCELADO',
+          'estado-enviado': pedido.estado === 'ENVIADO',
+          'estado-entregado': pedido.estado === 'ENTREGADO'
+        }">
+        {{ pedido.estado }}
+      </span>
+
+      <button class="ver-detalle-btn"
+              (click)="verDetalle(pedido.id)">
+        Ver detalle
+      </button>
+      <button
+        *ngIf="pedido.estado === 'PENDIENTE'"
+        class="reintentar-btn"
+        (click)="reintentarPago(pedido.id)">
+        Reintentar pago
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+

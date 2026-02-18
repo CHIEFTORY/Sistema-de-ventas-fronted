@@ -1,0 +1,95 @@
+<div class="cart-container">
+
+  <h1 class="cart-title">
+    <svg class="cart-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+    </svg>
+    Mi Carrito
+  </h1>
+
+
+  <div *ngIf="items.length === 0" class="empty-cart">
+    Tu carrito está vacío.
+  </div>
+
+  <div class="cart-content" *ngIf="items.length > 0">
+
+    <!-- LISTA PRODUCTOS -->
+    <div class="cart-items">
+
+      <div class="cart-item" *ngFor="let item of items">
+
+        <img
+          [src]="getCartImage(item.product)"
+          class="cart-image"
+        />
+
+        <div class="cart-info">
+          <h3>{{ item.product.nombre }}</h3>
+          <p>S/ {{ item.product.precio }}</p>
+
+          <div class="quantity-controls">
+            <button (click)="decrease(item)">−</button>
+            <span>{{ item.quantity }}</span>
+            <button (click)="increase(item)">+</button>
+          </div>
+        </div>
+
+        <div class="cart-price">
+          S/ {{ item.product.precio * item.quantity }}
+        </div>
+
+        <button class="remove-btn" (click)="remove(item)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14H6L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+          </svg>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- RESUMEN -->
+    <div class="cart-summary">
+
+      <h2>Resumen</h2>
+
+      <div class="summary-line">
+        <span>Total</span>
+        <span class="total-price">S/ {{ total }}</span>
+      </div>
+
+      <button
+        class="checkout-btn"
+        (click)="irACheckout()"
+        [disabled]="cartService.getTotal() === 0">
+        Finalizar Compra
+      </button>
+      <div class="login-warning" *ngIf="mostrarLoginWarning">
+
+        <p>Debes iniciar sesión para continuar con la compra.</p>
+
+        <div class="warning-actions">
+          <button (click)="irALogin()">
+            Iniciar sesión
+          </button>
+
+          <button (click)="mostrarLoginWarning = false">
+            Cancelar
+          </button>
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+  </div>
+
+</div>
